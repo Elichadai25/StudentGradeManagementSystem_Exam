@@ -1,0 +1,181 @@
+
+/* General page styling */
+html {
+    font-size: 16px;
+    min-height: 100%;
+    position: relative;
+}
+
+body {
+    margin: 0;
+    margin-bottom: 60px;
+    background-color: #f4f7fc;
+    color: #263449;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Navigation bar */
+.navbar {
+    background: linear-gradient(90deg, #101f3c, #174ea6) !important;
+    padding: 14px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-brand {
+    color: white !important;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.navbar .nav-link {
+    color: #e8efff !important;
+    font-weight: 500;
+    margin: 0 5px;
+    transition: 0.3s;
+}
+
+    .navbar .nav-link:hover {
+        color: white !important;
+        opacity: 0.8;
+    }
+
+/* Main content */
+.container {
+    padding-top: 20px;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+    color: #142b4a;
+    font-weight: 700;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 5px 18px rgba(20, 43, 74, 0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 9px 24px rgba(20, 43, 74, 0.14);
+    }
+
+.card-body {
+    padding: 24px;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background-color: #2457c5;
+    border-color: #2457c5;
+}
+
+    .btn-primary:hover {
+        background-color: #17449f;
+        border-color: #17449f;
+    }
+
+.btn-success {
+    background-color: #16845b;
+    border-color: #16845b;
+}
+
+.btn-danger {
+    background-color: #d94343;
+    border-color: #d94343;
+}
+
+/* Tables */
+.table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+    .table thead th {
+        background-color: #eaf0fb;
+        color: #19365f;
+        font-weight: 700;
+        border-bottom: 2px solid #d8e2f2;
+        padding: 14px;
+    }
+
+    .table tbody td {
+        padding: 12px 14px;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f5f8ff;
+    }
+
+/* Forms */
+.form-control,
+.form-select {
+    border: 1px solid #d6deeb;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #2457c5;
+        box-shadow: 0 0 0 0.2rem rgba(36, 87, 197, 0.15);
+    }
+
+label {
+    color: #263c5a;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 9px;
+    padding: 14px 18px;
+}
+
+/* Validation */
+.text-danger {
+    font-size: 14px;
+}
+
+/* Footer */
+.footer {
+    background-color: #101f3c;
+    color: #dce6f7;
+    padding: 15px 0;
+    border-top: none;
+}
+
+    .footer a {
+        color: #ffffff;
+    }
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .card-body {
+        padding: 18px;
+    }
+}

@@ -1,0 +1,169 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid py-3">
+
+    <!-- Welcome Banner -->
+    <div class="rounded-4 p-4 p-lg-5 mb-5 text-white shadow"
+         style="background: linear-gradient(115deg, #101f3c, #2457c5);">
+
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="badge bg-light text-primary mb-3 px-3 py-2">
+                    ACADEMIC MANAGEMENT SYSTEM
+                </span>
+
+                <h1 class="display-5 fw-bold text-white">
+                    Welcome to Your Dashboard
+                </h1>
+
+                <p class="lead mt-3 mb-4">
+                    Manage students, academic records, marks and results
+                    from one simple and organized platform.
+                </p>
+
+                <a asp-controller="Student" asp-action="Index"
+                   class="btn btn-light text-primary px-4 py-2">
+                    <i class="fas fa-users me-2"></i>
+                    Manage Students
+                </a>
+            </div>
+
+            <div class="col-lg-4 text-center mt-4 mt-lg-0">
+                <i class="fas fa-graduation-cap"
+                   style="font-size: 120px; color: rgba(255,255,255,0.85);">
+                </i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">System Management</h2>
+            <p class="text-muted mb-0">
+                Choose a section to manage your academic information.
+            </p>
+        </div>
+    </div>
+
+    <!-- Management Cards -->
+    <div class="row g-4">
+
+        <!-- Students -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="mb-3 text-primary">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                    <h4>Students</h4>
+                    <p class="text-muted">
+                        Register students and manage their personal information.
+                    </p>
+                    <a asp-controller="Student" asp-action="Index"
+                       class="btn btn-primary">
+                        Manage Students <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subjects -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="mb-3 text-success">
+                        <i class="fas fa-book-open fa-2x"></i>
+                    </div>
+                    <h4>Subjects</h4>
+                    <p class="text-muted">
+                        Organize subjects, course names and credit information.
+                    </p>
+                    <a asp-controller="Subject" asp-action="Index"
+                       class="btn btn-primary">
+                        Manage Subjects <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Years -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="mb-3 text-warning">
+                        <i class="fas fa-calendar-alt fa-2x"></i>
+                    </div>
+                    <h4>Academic Years</h4>
+                    <p class="text-muted">
+                        Create and manage academic years and their dates.
+                    </p>
+                    <a asp-controller="AcademicYear" asp-action="Index"
+                       class="btn btn-primary">
+                        Manage Years <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Semesters -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="mb-3 text-info">
+                        <i class="fas fa-calendar-check fa-2x"></i>
+                    </div>
+                    <h4>Semesters</h4>
+                    <p class="text-muted">
+                        Organize semesters under their respective academic years.
+                    </p>
+                    <a asp-controller="Semester" asp-action="Index"
+                       class="btn btn-primary">
+                        Manage Semesters <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marks -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="mb-3 text-danger">
+                        <i class="fas fa-clipboard-list fa-2x"></i>
+                    </div>
+                    <h4>Marks</h4>
+                    <p class="text-muted">
+                        Record coursework and examination marks for students.
+                    </p>
+                    <a asp-controller="Mark" asp-action="Index"
+                       class="btn btn-primary">
+                        Manage Marks <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="mb-3 text-primary">
+                        <i class="fas fa-chart-line fa-2x"></i>
+                    </div>
+                    <h4>Results</h4>
+                    <p class="text-muted">
+                        View student totals, grades and academic performance.
+                    </p>
+                    <a asp-controller="Result" asp-action="Index"
+                       class="btn btn-primary">
+                        View Results <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

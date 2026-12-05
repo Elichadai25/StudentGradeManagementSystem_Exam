@@ -1,0 +1,98 @@
+﻿@model StudentGradeManagementSystem.Models.Mark
+
+@{
+    ViewData["Title"] = "Delete Student Marks";
+}
+
+<div class="container py-3">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">
+            <i class="fas fa-trash-alt text-danger me-2"></i>
+            Delete Student Marks
+        </h2>
+        <p class="text-muted">
+            Review the recorded marks before deleting them.
+        </p>
+    </div>
+
+    <div class="card border-danger">
+        <div class="card-body p-4 p-lg-5">
+
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                Are you sure you want to delete these marks? This action cannot be undone.
+            </div>
+
+            <h5 class="fw-bold mb-3">Student and Course Information</h5>
+
+            <div class="row mb-3">
+                <div class="col-md-6 mb-3">
+                    <strong>Student:</strong>
+                    <p class="text-muted mb-0">@Model.StudentName</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Registration Number:</strong>
+                    <p class="text-muted mb-0">@Model.RegistrationNumber</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Subject:</strong>
+                    <p class="text-muted mb-0">@Model.SubjectName</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Semester:</strong>
+                    <p class="text-muted mb-0">@Model.SemesterName</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Academic Year:</strong>
+                    <p class="text-muted mb-0">@Model.YearName</p>
+                </div>
+            </div>
+
+            <hr class="my-4" />
+
+            <h5 class="fw-bold mb-3">Marks Information</h5>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <strong>Coursework Mark</strong>
+                    <p class="text-muted mb-0">@Model.CourseworkMark / 40</p>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <strong>Examination Mark</strong>
+                    <p class="text-muted mb-0">@Model.ExamMark / 60</p>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <strong>Total Mark</strong>
+                    <p class="fw-bold text-primary mb-0">@Model.TotalMark / 100</p>
+                </div>
+            </div>
+
+            <hr class="my-4" />
+
+            <form asp-action="DeleteConfirmed"
+                  asp-route-id="@Model.MarkID"
+                  method="post">
+
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash-alt me-2"></i>
+                    Confirm Delete
+                </button>
+
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

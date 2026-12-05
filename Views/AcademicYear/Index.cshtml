@@ -1,0 +1,119 @@
+﻿@model List<StudentGradeManagementSystem.Models.AcademicYear>
+
+@{
+    ViewData["Title"] = "Academic Years";
+}
+
+<div class="container-fluid py-3">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+            <h2 class="fw-bold">
+                <i class="fas fa-calendar-alt text-primary me-2"></i>
+                Academic Year Management
+            </h2>
+            <p class="text-muted mb-0">
+                Manage academic years and their start and end dates.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>
+            Add New Academic Year
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-header bg-white py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0">Academic Years List</h5>
+                <span class="badge bg-primary">
+                    Total: @Model.Count
+                </span>
+            </div>
+        </div>
+
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Year Name</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var year in Model)
+                            {
+                                <tr>
+                                    <td>@year.AcademicYearID</td>
+                                    <td>
+                                        <span class="fw-semibold">
+                                            @year.YearName
+                                        </span>
+                                    </td>
+                                    <td>@year.StartDate.ToString("dd MMM yyyy")</td>
+                                    <td>@year.EndDate.ToString("dd MMM yyyy")</td>
+                                    <td class="text-center">
+                                        <a asp-action="Edit"
+                                           asp-route-id="@year.AcademicYearID"
+                                           class="btn btn-outline-warning btn-sm me-1">
+                                            <i class="fas fa-edit me-1"></i>
+                                            Edit
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@year.AcademicYearID"
+                                           class="btn btn-outline-danger btn-sm">
+                                            <i class="fas fa-trash-alt me-1"></i>
+                                            Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-calendar-alt fa-3x text-muted mb-3"></i>
+                    <h5>No Academic Years Found</h5>
+                    <p class="text-muted">
+                        Add an academic year to get started.
+                    </p>
+                    <a asp-action="Create" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>
+                        Add Academic Year
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,128 @@
+﻿
+@model StudentGradeManagementSystem.Models.Student
+
+@{
+    ViewData["Title"] = "Register Student";
+}
+
+<div class="container py-3">
+
+    <!-- Page Heading -->
+    <div class="mb-4">
+        <h2 class="fw-bold">
+            <i class="fas fa-user-plus text-primary me-2"></i>
+            Register New Student
+        </h2>
+        <p class="text-muted">
+            Enter the student's details to register them in the system.
+        </p>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="card">
+        <div class="card-body p-4 p-lg-5">
+
+            <h5 class="fw-bold mb-4">Student Information</h5>
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label asp-for="RegistrationNumber" class="form-label">
+                            Registration Number
+                        </label>
+                        <input asp-for="RegistrationNumber"
+                               class="form-control"
+                               placeholder="e.g. AUCA2026003" />
+                        <span asp-validation-for="RegistrationNumber"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Gender" class="form-label">
+                            Gender
+                        </label>
+                        <select asp-for="Gender" class="form-select">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                        <span asp-validation-for="Gender"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="FirstName" class="form-label">
+                            First Name
+                        </label>
+                        <input asp-for="FirstName"
+                               class="form-control"
+                               placeholder="Enter first name" />
+                        <span asp-validation-for="FirstName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="LastName" class="form-label">
+                            Last Name
+                        </label>
+                        <input asp-for="LastName"
+                               class="form-control"
+                               placeholder="Enter last name" />
+                        <span asp-validation-for="LastName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label">
+                            Email Address
+                        </label>
+                        <input asp-for="Email"
+                               type="email"
+                               class="form-control"
+                               placeholder="example@email.com" />
+                        <span asp-validation-for="Email"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label">
+                            Phone Number
+                        </label>
+                        <input asp-for="Phone"
+                               class="form-control"
+                               placeholder="Enter phone number" />
+                        <span asp-validation-for="Phone"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>
+                        Register Student
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

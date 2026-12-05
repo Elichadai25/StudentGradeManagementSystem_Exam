@@ -1,0 +1,150 @@
+﻿@model StudentGradeManagementSystem.Models.Mark
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Record Student Marks";
+}
+
+<div class="container py-3">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">
+            <i class="fas fa-clipboard-check text-primary me-2"></i>
+            Record Student Marks
+        </h2>
+        <p class="text-muted">
+            Select a student, subject, and semester, then enter the marks.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="card-body p-4 p-lg-5">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <h5 class="fw-bold mb-3">Student and Course Information</h5>
+
+                <div class="mb-4">
+                    <label asp-for="StudentID" class="form-label fw-semibold">
+                        Student
+                    </label>
+                    <select asp-for="StudentID"
+                            class="form-select"
+                            asp-items="@(new SelectList(ViewBag.Students, "StudentID", "RegistrationNumber"))">
+                        <option value="">-- Select Student --</option>
+                    </select>
+                    <span asp-validation-for="StudentID"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="SubjectID" class="form-label fw-semibold">
+                        Subject
+                    </label>
+                    <select asp-for="SubjectID"
+                            class="form-select"
+                            asp-items="@(new SelectList(ViewBag.Subjects, "SubjectID", "SubjectName"))">
+                        <option value="">-- Select Subject --</option>
+                    </select>
+                    <span asp-validation-for="SubjectID"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="SemesterID" class="form-label fw-semibold">
+                        Semester
+                    </label>
+                    <select asp-for="SemesterID"
+                            class="form-select"
+                            asp-items="@(new SelectList(
+                                                        ((IEnumerable<StudentGradeManagementSystem.Models.Semester>)ViewBag.Semesters)
+                                                        .Select(s => new
+                                                        {
+                                                            s.SemesterID,
+                                                            DisplayName = s.SemesterName + " - " + s.YearName
+                                                        }),
+                                                        "SemesterID",
+                                                        "DisplayName"))">
+                        <option value="">-- Select Semester --</option>
+                    </select>
+                    <span asp-validation-for="SemesterID"
+                          class="text-danger"></span>
+                </div>
+
+                <hr class="my-4" />
+
+                <h5 class="fw-bold mb-3">Marks Information</h5>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="CourseworkMark"
+                               class="form-label fw-semibold">
+                            Coursework Mark
+                        </label>
+                        <div class="input-group">
+                            <input asp-for="CourseworkMark"
+                                   type="number"
+                                   step="0.01"
+                                   min="0"
+                                   max="40"
+                                   class="form-control"
+                                   placeholder="0 - 40" />
+                            <span class="input-group-text">/ 40</span>
+                        </div>
+                        <span asp-validation-for="CourseworkMark"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="ExamMark"
+                               class="form-label fw-semibold">
+                            Examination Mark
+                        </label>
+                        <div class="input-group">
+                            <input asp-for="ExamMark"
+                                   type="number"
+                                   step="0.01"
+                                   min="0"
+                                   max="60"
+                                   class="form-control"
+                                   placeholder="0 - 60" />
+                            <span class="input-group-text">/ 60</span>
+                        </div>
+                        <span asp-validation-for="ExamMark"
+                              class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Coursework is out of 40 marks, examination is out of 60 marks,
+                    making a total of 100 marks.
+                </div>
+
+                <hr class="my-4" />
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-2"></i>
+                    Save Marks
+                </button>
+
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
