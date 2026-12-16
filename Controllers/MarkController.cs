@@ -2,8 +2,10 @@
 using MySql.Data.MySqlClient;
 using StudentGradeManagementSystem.Data;
 using StudentGradeManagementSystem.Models;
+using Microsoft.AspNetCore.Authorization;
 namespace StudentGradeManagementSystem.Controllers
 {
+    [Authorize]
     public class MarkController : Controller
     {
          

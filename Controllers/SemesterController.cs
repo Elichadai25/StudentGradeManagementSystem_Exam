@@ -2,9 +2,10 @@
 using MySql.Data.MySqlClient;
 using StudentGradeManagementSystem.Data;
 using StudentGradeManagementSystem.Models;
-
+using Microsoft.AspNetCore.Authorization;
 namespace StudentGradeManagementSystem.Controllers
 {
+    [Authorize]
     public class SemesterController : Controller
     {
          
@@ -67,18 +68,50 @@ namespace StudentGradeManagementSystem.Controllers
                     "EndDate",
                     "End date must be after the start date.");
             }
+            using var connection = _dbFactory.CreateConnection();
+            await connection.OpenAsync();
+
+            string dateQuery = @"
+    SELECT StartDate, EndDate
+    FROM AcademicYears
+    WHERE AcademicYearID = @AcademicYearID";
+
+            using var dateCommand = new MySqlCommand(dateQuery, connection);
+            dateCommand.Parameters.AddWithValue("@AcademicYearID", semester.AcademicYearID);
+
+            using var dateReader = await dateCommand.ExecuteReaderAsync();
+
+            if (await dateReader.ReadAsync())
+            {
+                DateTime academicYearStart = dateReader.GetDateTime(0);
+                DateTime academicYearEnd = dateReader.GetDateTime(1);
+
+                if (semester.StartDate < academicYearStart ||
+                    semester.EndDate > academicYearEnd)
+                {
+                    ModelState.AddModelError(
+                        "StartDate",
+                        "Semester dates must fall within the selected academic year.");
+                }
+            }
+            else
+            {
+                ModelState.AddModelError(
+                    "AcademicYearID",
+                    "Please select a valid academic year.");
+            }
+
+            await dateReader.CloseAsync();
 
             if (!ModelState.IsValid)
             {
                 await LoadAcademicYears();
                 return View(semester);
             }
-
+           
             try
             {
-                using var connection = _dbFactory.CreateConnection();
-                await connection.OpenAsync();
-
+      
                 string query = @"INSERT INTO Semesters
                          (SemesterName, AcademicYearID, StartDate, EndDate)
                          VALUES
@@ -190,7 +223,40 @@ namespace StudentGradeManagementSystem.Controllers
                     "EndDate",
                     "End date must be after the start date.");
             }
+            using var connection = _dbFactory.CreateConnection();
+            await connection.OpenAsync();
 
+            string dateQuery = @"
+    SELECT StartDate, EndDate
+    FROM AcademicYears
+    WHERE AcademicYearID = @AcademicYearID";
+
+            using var dateCommand = new MySqlCommand(dateQuery, connection);
+            dateCommand.Parameters.AddWithValue("@AcademicYearID", semester.AcademicYearID);
+
+            using var dateReader = await dateCommand.ExecuteReaderAsync();
+
+            if (await dateReader.ReadAsync())
+            {
+                DateTime academicYearStart = dateReader.GetDateTime(0);
+                DateTime academicYearEnd = dateReader.GetDateTime(1);
+
+                if (semester.StartDate < academicYearStart ||
+                    semester.EndDate > academicYearEnd)
+                {
+                    ModelState.AddModelError(
+                        "StartDate",
+                        "Semester dates must fall within the selected academic year.");
+                }
+            }
+            else
+            {
+                ModelState.AddModelError(
+                    "AcademicYearID",
+                    "Please select a valid academic year.");
+            }
+
+            await dateReader.CloseAsync();
             if (!ModelState.IsValid)
             {
                 await LoadAcademicYears();
@@ -199,9 +265,6 @@ namespace StudentGradeManagementSystem.Controllers
 
             try
             {
-                using var connection = _dbFactory.CreateConnection();
-                await connection.OpenAsync();
-
                 string query = @"UPDATE Semesters
                          SET SemesterName = @SemesterName,
                              AcademicYearID = @AcademicYearID,

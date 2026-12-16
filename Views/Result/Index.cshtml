@@ -1,4 +1,5 @@
-﻿@model List<StudentGradeManagementSystem.Models.StudentResult>
+﻿
+@model List<StudentGradeManagementSystem.Models.StudentResult>
 
 @{
     ViewData["Title"] = "Academic Results";
@@ -170,8 +171,8 @@
                 </small>
             </div>
 
-            <!-- Results Table -->
-            <div class="table-responsive">
+            <!-- Desktop Results Table -->
+            <div class="table-responsive d-none d-md-block">
 
                 <table class="table table-hover table-bordered align-middle"
                        id="resultsTable">
@@ -263,10 +264,225 @@
 
             </div>
 
+            <!-- Mobile Results Cards -->
+            <div id="mobileResults" class="d-md-none">
+
+                @if (Model.Count > 0)
+                {
+                    @foreach (var result in Model)
+                    {
+                        var gradeClass = result.Grade switch
+                        {
+                            "A" => "bg-success",
+                            "B" => "bg-primary",
+                            "C" => "bg-info text-dark",
+                            "D" => "bg-warning text-dark",
+                            "F" => "bg-danger",
+                            _ => "bg-secondary"
+                        };
+
+                        var remarksClass = result.Remarks switch
+                        {
+                            "Excellent" => "text-success",
+                            "Very Good" => "text-primary",
+                            "Good" => "text-info",
+                            "Pass" => "text-warning",
+                            "Fail" => "text-danger",
+                            _ => "text-secondary"
+                        };
+
+                        <div class="card shadow-sm mb-3 mobile-result-card"
+                             data-search="@($"{result.StudentName} {result.RegistrationNumber}".ToLower())"
+                             data-subject="@result.SubjectName.ToLower()"
+                             data-grade="@result.Grade">
+
+                            <div class="card-body">
+
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <h6 class="fw-bold mb-1">
+                                            @result.StudentName
+                                        </h6>
+                                        <small class="text-muted">
+                                            @result.RegistrationNumber
+                                        </small>
+                                    </div>
+
+                                    <span class="badge @gradeClass">
+                                        Grade @result.Grade
+                                    </span>
+                                </div>
+
+                                <p class="text-primary fw-semibold mb-3">
+                                    @result.SubjectName
+                                </p>
+
+                                <div class="row g-2 mb-3">
+
+                                    <div class="col-4">
+                                        <small class="text-muted d-block">Coursework</small>
+                                        <strong>@result.CourseworkMark / 40</strong>
+                                    </div>
+
+                                    <div class="col-4">
+                                        <small class="text-muted d-block">Exam</small>
+                                        <strong>@result.ExamMark / 60</strong>
+                                    </div>
+
+                                    <div class="col-4">
+                                        <small class="text-muted d-block">Total</small>
+                                        <strong>@result.TotalMark / 100</strong>
+                                    </div>
+
+                                </div>
+
+                                <div class="border-top pt-2 d-flex justify-content-between align-items-center">
+                                    <span class="text-muted">Remark</span>
+                                    <strong class="@remarksClass">
+                                        @result.Remarks
+                                    </strong>
+                                </div>
+
+                                <small class="text-muted d-block mt-2">
+                                    @result.SemesterName · @result.YearName
+                                </small>
+
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="fas fa-folder-open text-muted fs-1 mb-3"></i>
+                        <h5 class="text-muted">No Results Available</h5>
+                        <p class="text-muted mb-0">
+                            Results will appear here after student marks are recorded.
+                        </p>
+                    </div>
+                }
+
+            </div>
+
+            <!-- No Filter Results Message -->
             <div id="noFilterResults"
                  class="alert alert-info text-center mt-3"
                  style="display: none;">
                 No results match your selected filters.
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Academic Grading Criteria -->
+    <div class="card mt-4">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-1">
+                <i class="fas fa-award text-primary me-2"></i>
+                Academic Grading Criteria
+            </h5>
+            <small class="text-muted">
+                Grade classification based on students' final marks.
+            </small>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Marks Range</th>
+                            <th>Letter Grade</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>80 – 100</td>
+                            <td><span class="badge bg-success">A</span></td>
+                            <td class="text-success fw-bold">Excellent</td>
+                        </tr>
+
+                        <tr>
+                            <td>70 – 79</td>
+                            <td><span class="badge bg-primary">B</span></td>
+                            <td class="text-primary fw-bold">Very Good</td>
+                        </tr>
+
+                        <tr>
+                            <td>60 – 69</td>
+                            <td><span class="badge bg-info text-dark">C</span></td>
+                            <td class="text-info fw-bold">Good</td>
+                        </tr>
+
+                        <tr>
+                            <td>50 – 59</td>
+                            <td><span class="badge bg-warning text-dark">D</span></td>
+                            <td class="text-warning fw-bold">Pass</td>
+                        </tr>
+
+                        <tr>
+                            <td>0 – 49</td>
+                            <td><span class="badge bg-danger">F</span></td>
+                            <td class="text-danger fw-bold">Fail</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+            <!-- Grade Calculation Explanation -->
+            <div class="alert alert-light border mt-3 mb-0">
+
+                <h6 class="fw-bold mb-3">
+                    <i class="fas fa-calculator text-primary me-2"></i>
+                    How Final Grades Are Calculated
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white border rounded h-100">
+                            <h6 class="fw-bold">Coursework</h6>
+                            <h4 class="text-primary mb-1">40 Marks</h4>
+                            <small class="text-muted">
+                                Continuous assessment contributes a maximum of 40 marks.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white border rounded h-100">
+                            <h6 class="fw-bold">Final Examination</h6>
+                            <h4 class="text-primary mb-1">60 Marks</h4>
+                            <small class="text-muted">
+                                The final examination contributes a maximum of 60 marks.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white border rounded h-100">
+                            <h6 class="fw-bold">Final Total</h6>
+                            <h4 class="text-success mb-1">100 Marks</h4>
+                            <small class="text-muted">
+                                Coursework marks are added to examination marks.
+                            </small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-3">
+                    <span class="fw-bold">
+                        Final Total = Coursework + Examination
+                    </span>
+                </div>
+
             </div>
 
         </div>
@@ -283,6 +499,10 @@
         const resetButton = document.getElementById("resetFilters");
 
         const table = document.getElementById("resultsTable");
+        const mobileCards = Array.from(
+            document.querySelectorAll(".mobile-result-card")
+        );
+
         const noResults = document.getElementById("noFilterResults");
 
         const selectedSubjectTitle =
@@ -321,8 +541,10 @@
             let visibleCount = 0;
             let totalMarks = 0;
             let passCount = 0;
+
             const studentNumbers = new Set();
 
+            // Filter desktop table
             rows.forEach(row => {
 
                 if (row.cells.length < 11) {
@@ -373,6 +595,31 @@
                 }
             });
 
+            // Filter mobile cards independently
+            mobileCards.forEach(card => {
+
+                const cardSearch = card.dataset.search;
+                const cardSubject = card.dataset.subject;
+                const cardGrade = card.dataset.grade;
+
+                const matchesSearch =
+                    cardSearch.includes(searchValue);
+
+                const matchesSubject =
+                    selectedSubject === "" ||
+                    cardSubject === selectedSubject;
+
+                const matchesGrade =
+                    selectedGrade === "" ||
+                    cardGrade === selectedGrade;
+
+                card.style.display =
+                    matchesSearch && matchesSubject && matchesGrade
+                        ? ""
+                        : "none";
+            });
+
+            // Update summary cards
             const average = visibleCount > 0
                 ? totalMarks / visibleCount
                 : 0;
@@ -383,8 +630,12 @@
 
             totalStudentsElement.innerText = studentNumbers.size;
             totalResultsElement.innerText = visibleCount;
-            averageMarkElement.innerText = average.toFixed(2) + "%";
-            passRateElement.innerText = passRate.toFixed(1) + "%";
+
+            averageMarkElement.innerText =
+                average.toFixed(2) + "%";
+
+            passRateElement.innerText =
+                passRate.toFixed(1) + "%";
 
             visibleRecords.innerText =
                 "Showing " + visibleCount + " records";
@@ -392,28 +643,34 @@
             selectedSubjectTitle.innerText =
                 subjectFilter.value || "All Subjects";
 
+            // Show message when no records match
             noResults.style.display =
                 visibleCount === 0 && rows.some(r => r.cells.length >= 11)
                     ? "block"
                     : "none";
         }
 
+        // Search and filter events
         searchInput.addEventListener("input", filterResults);
         subjectFilter.addEventListener("change", filterResults);
         gradeFilter.addEventListener("change", filterResults);
 
+        // Reset filters
         resetButton.addEventListener("click", function () {
             searchInput.value = "";
             subjectFilter.value = "";
             gradeFilter.value = "";
+
             filterResults();
         });
 
+        // Initial filtering
         filterResults();
     </script>
 
     <style>
         @@media print {
+
             nav,
             footer,
             button,
@@ -440,6 +697,15 @@
 
             .container-fluid {
                 width: 100% !important;
+            }
+
+            /* Print the desktop table instead of mobile cards */
+            .d-none.d-md-block {
+                display: block !important;
+            }
+
+            #mobileResults {
+                display: none !important;
             }
         }
     </style>
